@@ -27,6 +27,7 @@ class Command(BaseCommand):
         # Lista de comandos que queremos ejecutar secuencialmente. 
         # (Se omiten los duplicados si 'create_categorias' o 'create_user' están vacíos o deprecados)
         scripts_to_run = [
+            'migrate',
             'seed_categorias',
             'seed_skills',
             'create_usuario',

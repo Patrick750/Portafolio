@@ -7,10 +7,11 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         categorias_iniciales = [
-            'Data & Python',
-            'Web Development',
+            'Data & Analytics',
+            'Desarrollo Web',
+            'Backend & APIs',
             'Bases de Datos',
-            'Herramientas & Metodologías'
+            'Herramientas & DevOps',
         ]
 
         creadas = 0

@@ -1,0 +1,16 @@
+.git
+.github
+.agents
+.vscode
+.env
+.env.*
+!.env.example
+logs_app.txt
+*.log
+**/__pycache__
+**/*.pyc
+**/*.pyo
+venv
+.venv
+frontend
+service/doc

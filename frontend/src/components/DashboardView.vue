@@ -254,7 +254,7 @@
           <form @submit.prevent="saveProyecto" class="modal-form">
             <div class="form-group">
               <label>Nombre</label>
-              <input v-model="proyectoForm.nombre" required class="form-input" placeholder="Nombre del proyecto" />
+              <input v-model="proyectoForm.nombre" required maxlength="255" class="form-input" placeholder="Nombre del proyecto" />
             </div>
 
             <div class="form-group">
@@ -334,11 +334,11 @@
             <div class="form-row">
               <div class="form-group">
                 <label>Enlace Demo</label>
-                <input v-model="proyectoForm.demo" class="form-input" placeholder="https://..." />
+                <input v-model="proyectoForm.demo" maxlength="1000" class="form-input" placeholder="https://..." />
               </div>
               <div class="form-group">
                 <label>Enlace GitHub</label>
-                <input v-model="proyectoForm.github" class="form-input" placeholder="https://github.com/..." />
+                <input v-model="proyectoForm.github" maxlength="1000" class="form-input" placeholder="https://github.com/..." />
               </div>
             </div>
 
@@ -366,17 +366,17 @@
           <form @submit.prevent="saveContacto" class="modal-form">
             <div class="form-group">
               <label>Correo Electrónico</label>
-              <input v-model="contactoForm.correo" type="email" required class="form-input" placeholder="usuario@correo.com" />
+              <input v-model="contactoForm.correo" type="email" required maxlength="255" class="form-input" placeholder="usuario@correo.com" />
             </div>
 
             <div class="form-group">
               <label>Enlace (Link)</label>
-              <input v-model="contactoForm.link" class="form-input" placeholder="https://..." />
+              <input v-model="contactoForm.link" maxlength="500" class="form-input" placeholder="https://..." />
             </div>
 
             <div class="form-group">
               <label>GitHub</label>
-              <input v-model="contactoForm.github" class="form-input" placeholder="https://github.com/..." />
+              <input v-model="contactoForm.github" maxlength="500" class="form-input" placeholder="https://github.com/..." />
             </div>
 
             <div class="modal-actions">
@@ -396,7 +396,7 @@
           <form @submit.prevent="saveTool" class="modal-form">
             <div class="form-group">
               <label>Área</label>
-              <input v-model="toolForm.area" required class="form-input" placeholder="Ej. Frontend, Backend, DevOps" />
+              <input v-model="toolForm.area" required maxlength="255" class="form-input" placeholder="Ej. Frontend, Backend, DevOps" />
             </div>
 
             <!-- ===== CHIP SELECTOR INTERACTIVO ===== -->
@@ -689,7 +689,7 @@ const saveProyecto = async () => {
     proyectoModal.show = false;
     fetchProyectos();
   } catch (err) {
-    showToast('Error al guardar proyecto', 'error');
+    showToast(err.response?.data?.error || 'Error al guardar proyecto', 'error');
   }
 };
 
@@ -700,7 +700,7 @@ const deleteProyecto = async (id) => {
     showToast('Proyecto eliminado');
     fetchProyectos();
   } catch (err) {
-    showToast('Error al eliminar', 'error');
+    showToast(err.response?.data?.error || 'Error al eliminar', 'error');
   }
 };
 
@@ -741,7 +741,7 @@ const saveContacto = async () => {
     contactoModal.show = false;
     fetchContactos();
   } catch (err) {
-    showToast('Error al guardar contacto', 'error');
+    showToast(err.response?.data?.error || 'Error al guardar contacto', 'error');
   }
 };
 
@@ -752,7 +752,7 @@ const deleteContacto = async (id) => {
     showToast('Contacto eliminado');
     fetchContactos();
   } catch (err) {
-    showToast('Error al eliminar', 'error');
+    showToast(err.response?.data?.error || 'Error al eliminar', 'error');
   }
 };
 
@@ -768,15 +768,10 @@ const toolForm = reactive({
   progreso: 0
 });
 
-// ── Global App State ──────────────────────────────────────────────────────────
+const customChipInput = ref('');
+const activeChipCat   = ref('all');
 
-const getAuthHeaders = () => {
-  const token = localStorage.getItem('token');
-  return {
-    'Content-Type': 'application/json',
-    ...(token ? { 'Authorization': `Bearer ${token}` } : {})
-  };
-};
+// ── Global App State ──────────────────────────────────────────────────────────
 
 const handleLogout = async () => {
   const token = localStorage.getItem('token');
@@ -928,7 +923,7 @@ const saveTool = async () => {
     toolModal.show = false;
     fetchTools();
   } catch (err) {
-    showToast('Error al guardar tool', 'error');
+    showToast(err.response?.data?.error || 'Error al guardar tool', 'error');
   }
 };
 
@@ -939,7 +934,7 @@ const deleteTool = async (id) => {
     showToast('Tool eliminada');
     fetchTools();
   } catch (err) {
-    showToast('Error al eliminar', 'error');
+    showToast(err.response?.data?.error || 'Error al eliminar', 'error');
   }
 };
 </script>

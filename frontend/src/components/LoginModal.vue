@@ -166,6 +166,7 @@ const handleLogin = async () => {
     const data = response.data;
 
     if (data.success) {
+      if (data.token) localStorage.setItem('token', data.token);
       successMessage.value = data.message || 'Inicio de sesión exitoso';
       emit('success', data.user);
       setTimeout(() => {

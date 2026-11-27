@@ -3,12 +3,12 @@ from django.db import models
 
 class Proyecto(models.Model):
     nombre = models.CharField(max_length=255, null=True, blank=True)
-    descripcion = models.TextField(max_length=1000,null=True, blank=True)
+    descripcion = models.TextField(null=True, blank=True)
     herramientas = models.JSONField(null=True, blank=True)
     demo = models.CharField(max_length=1000, null=True, blank=True)
     github = models.CharField(max_length=1000, null=True, blank=True)
     estado = models.BooleanField(null=True, blank=True)
-    reto = models.TextField(max_length=1000,null=True, blank=True)
+    reto = models.TextField(null=True, blank=True)
 
     class Meta:
         db_table = 'proyectos'
@@ -19,8 +19,8 @@ class Proyecto(models.Model):
 
 class Contacto(models.Model):
     correo = models.CharField(max_length=255, null=True, blank=True)
-    link = models.CharField(max_length=255, null=True, blank=True)
-    github = models.CharField(max_length=255, null=True, blank=True)
+    link = models.CharField(max_length=500, null=True, blank=True)
+    github = models.CharField(max_length=500, null=True, blank=True)
 
     class Meta:
         db_table = 'contacto'
@@ -41,7 +41,7 @@ class Categoria(models.Model):
 
 class Tool(models.Model):
     area = models.CharField(max_length=255, null=True, blank=True)
-    herramientas = models.CharField(max_length=255, null=True, blank=True)
+    herramientas = models.TextField(null=True, blank=True)
     id_categorias = models.ForeignKey(
         Categoria,
         on_delete=models.CASCADE,
@@ -71,7 +71,7 @@ class Usuario(models.Model):
 
 
 class BlacklistedToken(models.Model):
-    token = models.CharField(max_length=500, unique=True)
+    token = models.TextField(unique=True)
     blacklisted_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

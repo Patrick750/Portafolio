@@ -2,6 +2,8 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
+    path('', views.health_check, name='root_health'),
+    path('api/health/', views.health_check, name='api_health'),
     path('login/', views.login, name='login'),
     path('api/login/', views.login, name='api_login'),
     path('api/logout/', views.logout, name='api_logout'),
@@ -21,5 +23,6 @@ urlpatterns = [
     # Categorías
     path('api/categorias/', views.categorias_api, name='categorias_list'),
 ]
+
 
 

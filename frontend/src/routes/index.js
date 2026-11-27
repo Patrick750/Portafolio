@@ -31,6 +31,10 @@ const routes = [
   {
     path: '/panel',
     redirect: { name: 'Dashboard' }
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: { name: 'Home' }
   }
 ]
 
@@ -39,12 +43,30 @@ const router = createRouter({
   routes
 })
 
+function isTokenValid(token) {
+  if (!token) return false;
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return false;
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (payload.exp && Date.now() >= payload.exp * 1000) {
+      localStorage.removeItem('token');
+      return false;
+    }
+    return true;
+  } catch {
+    localStorage.removeItem('token');
+    return false;
+  }
+}
+
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token');
-  
-  if (to.meta.requiresAuth && !token) {
+  const validToken = isTokenValid(token);
+
+  if (to.meta.requiresAuth && !validToken) {
     next({ name: 'Login' });
-  } else if (to.name === 'Login' && token) {
+  } else if (to.name === 'Login' && validToken) {
     next({ name: 'Dashboard' });
   } else {
     next();
