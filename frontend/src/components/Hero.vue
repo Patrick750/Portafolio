@@ -262,6 +262,9 @@ onUnmounted(() => clearInterval(interval));
   position: relative;
   z-index: 2;
   overflow: hidden;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
 }
 
 .card-topbar {
@@ -291,7 +294,6 @@ onUnmounted(() => clearInterval(interval));
 .card-image-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: rgba(0, 0, 0, 0.2);
   display: flex;
@@ -301,16 +303,14 @@ onUnmounted(() => clearInterval(interval));
 
 .profile-img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
-  will-change: transform;
+  transition: filter 0.4s ease;
 }
 
 .hero-card:hover .profile-img {
-  transform: scale(1.08);
-  filter: brightness(1.05);
+  filter: brightness(1.04);
 }
 
 .image-placeholder {
