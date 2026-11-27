@@ -110,7 +110,8 @@ onUnmounted(() => clearInterval(interval));
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-top: 5rem;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
 }
 
 .hero-inner {
@@ -119,7 +120,7 @@ onUnmounted(() => clearInterval(interval));
   gap: 4rem;
   align-items: center;
   width: 100%;
-  padding-top: 3rem;
+  padding-top: 0;
 }
 
 /* ---- Background grid ---- */
