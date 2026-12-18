@@ -30,6 +30,7 @@ class Command(BaseCommand):
             'migrate',
             'seed_categorias',
             'seed_skills',
+            'seed_cv',
             'create_usuario',
         ]
 
