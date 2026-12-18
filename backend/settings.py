@@ -17,6 +17,28 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+def _load_dotenv(env_path: Path) -> None:
+    """Load key=value pairs from .env if present, without overriding existing env vars."""
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip()
+        if key.startswith('export '):
+            key = key[7:].strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_dotenv(BASE_DIR / '.env')
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
@@ -30,31 +52,40 @@ SECRET_KEY = (
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'False').strip().lower() in ('true', '1', 'yes')
 
-_default_hosts = 'localhost,127.0.0.1,backend,portafolio-backend,patrick.adsoproject.dev,portpatrickapi.adsoproject.dev'
-_env_hosts = os.environ.get('ALLOWED_HOSTS', _default_hosts)
+def _parse_env_list(var_name: str, default: str = '', *, strip_trailing_slash: bool = False) -> list[str]:
+    """Parse a comma-separated environment variable into a deduplicated list."""
+    raw = os.environ.get(var_name, default)
+    items = []
+    for item in raw.split(','):
+        cleaned = item.strip()
+        if strip_trailing_slash:
+            cleaned = cleaned.rstrip('/')
+        if cleaned:
+            items.append(cleaned)
+    return list(dict.fromkeys(items))
+
+
+_default_hosts = 'localhost,127.0.0.1,backend,portafolio-backend'
 ALLOWED_HOSTS = list(dict.fromkeys(
-    [h.strip() for h in (_env_hosts + ',' + _default_hosts).split(',') if h.strip()]
+    _parse_env_list('ALLOWED_HOSTS', _default_hosts) + _default_hosts.split(',')
 ))
 
 CORS_ALLOW_ALL_ORIGINS = os.environ.get('CORS_ALLOW_ALL_ORIGINS', 'False').strip().lower() in ('true', '1', 'yes')
 
-_default_cors_origins = (
-    'https://patrick.adsoproject.dev,'
-    'https://portpatrickapi.adsoproject.dev,'
-    'http://localhost:5173,'
-    'http://127.0.0.1:5173,'
-    'http://localhost:8000'
+_default_cors_origins = 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000'
+CORS_ALLOWED_ORIGINS = _parse_env_list(
+    'CORS_ALLOWED_ORIGINS',
+    _default_cors_origins,
+    strip_trailing_slash=True,
 )
-CORS_ALLOWED_ORIGINS = [
-    o.strip() for o in os.environ.get('CORS_ALLOWED_ORIGINS', _default_cors_origins).split(',') if o.strip()
-]
+CORS_ALLOWED_ORIGIN_REGEXES = _parse_env_list('CORS_ALLOWED_ORIGIN_REGEXES')
 
-CSRF_TRUSTED_ORIGINS = [
-    o.strip() for o in os.environ.get(
-        'CSRF_TRUSTED_ORIGINS',
-        'https://patrick.adsoproject.dev,https://portpatrickapi.adsoproject.dev'
-    ).split(',') if o.strip()
-]
+_default_csrf_origins = 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:8000'
+CSRF_TRUSTED_ORIGINS = _parse_env_list(
+    'CSRF_TRUSTED_ORIGINS',
+    _default_csrf_origins,
+    strip_trailing_slash=True,
+)
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
